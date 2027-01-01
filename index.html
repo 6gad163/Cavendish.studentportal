@@ -1,0 +1,704 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cavendish University | Student Information Portal</title>
+  <style>
+    :root {
+      --navy-dark: #0a1b30;
+      --navy: #122a4a;
+      --navy-light: #1e3d66;
+      --gold: #b58d3d;
+      --gold-light: #d4b26a;
+      --bg: #eef1f5;
+      --surface: #ffffff;
+      --surface-alt: #f7f9fc;
+      --text: #1c2430;
+      --text-muted: #5a6677;
+      --border: #d5dce6;
+      --border-light: #e6ebf2;
+      --success-bg: #eef6f0;
+      --success-border: #a8d5b5;
+      --success-text: #14532d;
+      --error-bg: #fdf2f2;
+      --error-border: #e6b8b8;
+      --error-text: #7f1d1d;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Top Utility Bar */
+    .utility-bar {
+      background-color: var(--navy-dark);
+      color: #c8d3e0;
+      font-size: 0.78rem;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      padding: 0.45rem 1.5rem;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    .utility-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    /* Main Institutional Header */
+    header {
+      background: linear-gradient(180deg, var(--navy) 0%, var(--navy-light) 100%);
+      color: #ffffff;
+      padding: 1.65rem 1.5rem;
+      border-bottom: 4px solid var(--gold);
+      box-shadow: 0 2px 10px rgba(10, 27, 48, 0.16);
+    }
+
+    .header-inner {
+      max-width: 960px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      gap: 1.1rem;
+    }
+
+    .crest {
+      width: 56px;
+      height: 56px;
+      flex-shrink: 0;
+    }
+
+    .brand-text h1 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      line-height: 1.15;
+    }
+
+    .brand-text p {
+      font-size: 0.88rem;
+      color: #dce4ee;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-top: 0.25rem;
+    }
+
+    /* Main Content Container */
+    main {
+      flex: 1;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2.5rem 1.25rem;
+    }
+
+    /* Login Card */
+    .login-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 440px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 4px;
+      box-shadow: 0 12px 32px rgba(10, 27, 48, 0.08);
+      overflow: hidden;
+    }
+
+    .login-header {
+      padding: 1.75rem 2rem 1.25rem;
+      border-bottom: 1px solid var(--border-light);
+      background-color: var(--surface-alt);
+    }
+
+    .login-header h2 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.35rem;
+      color: var(--navy);
+      font-weight: 700;
+    }
+
+    .login-header p {
+      font-size: 0.88rem;
+      color: var(--text-muted);
+      margin-top: 0.35rem;
+    }
+
+    .login-body {
+      padding: 1.75rem 2rem 2rem;
+    }
+
+    .error-banner {
+      display: none;
+      background-color: var(--error-bg);
+      border: 1px solid var(--error-border);
+      border-left: 4px solid var(--error-text);
+      color: var(--error-text);
+      padding: 0.75rem 0.9rem;
+      font-size: 0.88rem;
+      border-radius: 2px;
+      margin-bottom: 1.25rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.25rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.82rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--navy);
+      margin-bottom: 0.45rem;
+    }
+
+    input[type="text"],
+    input[type="password"] {
+      width: 100%;
+      padding: 0.72rem 0.85rem;
+      font-size: 0.98rem;
+      color: var(--text);
+      background-color: #ffffff;
+      border: 1px solid #b8c4d4;
+      border-radius: 3px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus {
+      border-color: var(--navy);
+      box-shadow: 0 0 0 3px rgba(18, 42, 74, 0.12);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 0.8rem 1rem;
+      background-color: var(--navy);
+      color: #ffffff;
+      font-size: 0.92rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease;
+      margin-top: 0.25rem;
+    }
+
+    .btn-primary:hover {
+      background-color: var(--navy-light);
+    }
+
+    .login-notice {
+      margin-top: 1.25rem;
+      padding-top: 1rem;
+      border-top: 1px solid var(--border-light);
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+
+    /* Dashboard / Academic Statement Card */
+    .statement-card {
+      background: var(--surface);
+      width: 100%;
+      max-width: 820px;
+      border: 1px solid var(--border);
+      border-top: 4px solid var(--navy);
+      border-radius: 4px;
+      box-shadow: 0 12px 32px rgba(10, 27, 48, 0.08);
+      padding: 2.25rem 2.5rem;
+    }
+
+    .statement-topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding-bottom: 1.35rem;
+      border-bottom: 2px solid var(--navy);
+      margin-bottom: 1.75rem;
+    }
+
+    .statement-title h2 {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.45rem;
+      color: var(--navy);
+      letter-spacing: 0.02em;
+    }
+
+    .statement-title p {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-top: 0.25rem;
+    }
+
+    .action-buttons {
+      display: flex;
+      gap: 0.65rem;
+      flex-wrap: wrap;
+    }
+
+    .btn-outline {
+      background-color: transparent;
+      color: var(--navy);
+      border: 1px solid var(--navy);
+      padding: 0.48rem 1rem;
+      font-size: 0.82rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      border-radius: 3px;
+      cursor: pointer;
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .btn-outline:hover {
+      background-color: var(--navy);
+      color: #ffffff;
+    }
+
+    .btn-subtle {
+      background-color: var(--surface-alt);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+
+    .btn-subtle:hover {
+      background-color: #e6ebf2;
+      color: var(--navy-dark);
+    }
+
+    /* Student Metadata Grid */
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+      gap: 1rem 1.5rem;
+      background-color: var(--surface-alt);
+      border: 1px solid var(--border);
+      padding: 1.25rem 1.5rem;
+      border-radius: 3px;
+      margin-bottom: 1.75rem;
+    }
+
+    .meta-item {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .meta-label {
+      font-size: 0.72rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--text-muted);
+      margin-bottom: 0.25rem;
+    }
+
+    .meta-value {
+      font-size: 1rem;
+      font-weight: 600;
+      color: var(--navy-dark);
+    }
+
+    .status-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      color: var(--success-text);
+      font-weight: 700;
+      font-size: 0.94rem;
+    }
+
+    .status-dot {
+      width: 8px;
+      height: 8px;
+      background-color: #16a34a;
+      border-radius: 50%;
+      display: inline-block;
+    }
+
+    /* Section Headings */
+    .section-heading {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.1rem;
+      color: var(--navy);
+      padding-bottom: 0.45rem;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 0.9rem;
+      letter-spacing: 0.02em;
+    }
+
+    /* Results Table */
+    .table-wrap {
+      overflow-x: auto;
+      margin-bottom: 1.75rem;
+      border: 1px solid var(--border);
+      border-radius: 3px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    thead th {
+      background-color: var(--navy);
+      color: #ffffff;
+      font-size: 0.78rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 0.85rem 1.1rem;
+    }
+
+    tbody td {
+      padding: 0.9rem 1.1rem;
+      border-bottom: 1px solid var(--border-light);
+      font-size: 0.95rem;
+      color: var(--text);
+    }
+
+    tbody tr:nth-child(even) {
+      background-color: var(--surface-alt);
+    }
+
+    tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    .col-grade {
+      text-align: center;
+      width: 120px;
+      font-weight: 700;
+      color: var(--navy);
+    }
+
+    .col-remark {
+      text-align: right;
+      width: 140px;
+      font-size: 0.85rem;
+      color: var(--success-text);
+      font-weight: 600;
+    }
+
+    /* Financial Clearance Panel */
+    .finance-panel {
+      background-color: var(--success-bg);
+      border: 1px solid var(--success-border);
+      border-left: 5px solid #166534;
+      border-radius: 3px;
+      padding: 1.25rem 1.5rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .finance-label {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.07em;
+      color: var(--success-text);
+      margin-bottom: 0.2rem;
+    }
+
+    .finance-status {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--success-text);
+    }
+
+    .finance-amount {
+      font-family: Georgia, "Times New Roman", Times, serif;
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: var(--success-text);
+    }
+
+    /* Formal Statement Footer Note */
+    .statement-note {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      border-top: 1px solid var(--border-light);
+      padding-top: 1rem;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Footer */
+    footer {
+      background-color: var(--navy-dark);
+      color: #b4c0cf;
+      text-align: center;
+      padding: 1.15rem 1.5rem;
+      font-size: 0.8rem;
+      letter-spacing: 0.03em;
+      border-top: 1px solid rgba(255, 255, 255, 0.08);
+    }
+
+    /* Responsive Adjustments */
+    @media (max-width: 600px) {
+      .statement-card {
+        padding: 1.5rem 1.25rem;
+      }
+
+      .brand-text h1 {
+        font-size: 1.3rem;
+      }
+
+      .crest {
+        width: 44px;
+        height: 44px;
+      }
+
+      .col-remark {
+        display: none;
+      }
+    }
+
+    /* Print Styling for Official Statement Look */
+    @media print {
+      body {
+        background: #ffffff;
+      }
+      .utility-bar,
+      .action-buttons,
+      footer {
+        display: none !important;
+      }
+      header {
+        background: #122a4a !important;
+        -webkit-print-color-adjust: exact;
+        print-color-adjust: exact;
+        box-shadow: none;
+      }
+      main {
+        padding: 1rem 0;
+      }
+      .statement-card {
+        border: none;
+        box-shadow: none;
+        padding: 0.5rem 0;
+        max-width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="utility-bar">
+    <div class="utility-inner">
+      <span>Office of the Academic Registrar</span>
+      <span>Student Information System</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="header-inner">
+      <svg class="crest" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+        <path d="M32 4L8 14V30C8 44.5 18.2 55.8 32 60C45.8 55.8 56 44.5 56 30V14L32 4Z" fill="#0a1b30" stroke="#d4b26a" stroke-width="2.5"/>
+        <path d="M32 10L13 18V30C13 41.2 21 50.4 32 54.2C43 50.4 51 41.2 51 30V18L32 10Z" fill="#122a4a" stroke="#b58d3d" stroke-width="1"/>
+        <text x="32" y="38" text-anchor="middle" fill="#d4b26a" font-family="Georgia, serif" font-size="18" font-weight="bold" letter-spacing="1">CU</text>
+      </svg>
+      <div class="brand-text">
+        <h1>Cavendish University</h1>
+        <p>Official Student Portal</p>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Login View -->
+    <section id="loginView" class="login-card" aria-labelledby="loginHeading">
+      <div class="login-header">
+        <h2 id="loginHeading">Portal Sign In</h2>
+        <p>Please authenticate using your registered student credentials.</p>
+      </div>
+
+      <div class="login-body">
+        <div id="errorBox" class="error-banner" role="alert">
+          Authentication failed. The Student ID or password entered is incorrect.
+        </div>
+
+        <form id="loginForm" autocomplete="off">
+          <div class="form-group">
+            <label for="studentId">Student ID Number</label>
+            <input type="text" id="studentId" name="studentId" required />
+          </div>
+
+          <div class="form-group">
+            <label for="password">Password</label>
+            <input type="password" id="password" name="password" required />
+          </div>
+
+          <button type="submit" class="btn-primary">Sign In</button>
+        </form>
+
+        <div class="login-notice">
+          Access is restricted to authorized Cavendish University students.
+        </div>
+      </div>
+    </section>
+
+    <!-- Academic Statement Dashboard View -->
+    <section id="dashboardView" class="statement-card hidden" aria-labelledby="statementHeading">
+      <div class="statement-topbar">
+        <div class="statement-title">
+          <h2 id="statementHeading">Statement of Academic Results</h2>
+          <p>Academic Record &amp; Financial Clearance Summary</p>
+        </div>
+        <div class="action-buttons">
+          <button type="button" class="btn-outline btn-subtle" onclick="window.print()">Print Statement</button>
+          <button id="logoutBtn" type="button" class="btn-outline">Sign Out</button>
+        </div>
+      </div>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <span class="meta-label">Student Name</span>
+          <span class="meta-value">Tanaka Nhambura</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Student ID</span>
+          <span class="meta-value">116926</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Academic Level</span>
+          <span class="meta-value">Level 2,2</span>
+        </div>
+        <div class="meta-item">
+          <span class="meta-label">Semester Standing</span>
+          <span class="status-pill"><span class="status-dot"></span>Clear pass for semester</span>
+        </div>
+      </div>
+
+      <h3 class="section-heading">Module Results</h3>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Module Title</th>
+              <th class="col-grade">Grade</th>
+              <th class="col-remark">Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Foundation of Math II</td>
+              <td class="col-grade">C</td>
+              <td class="col-remark">Pass</td>
+            </tr>
+            <tr>
+              <td>System Analysis</td>
+              <td class="col-grade">C+</td>
+              <td class="col-remark">Pass</td>
+            </tr>
+            <tr>
+              <td>Programming II</td>
+              <td class="col-grade">A</td>
+              <td class="col-remark">Pass</td>
+            </tr>
+            <tr>
+              <td>System Development</td>
+              <td class="col-grade">C</td>
+              <td class="col-remark">Pass</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="section-heading">Financial Account Status</h3>
+      <div class="finance-panel">
+        <div>
+          <div class="finance-label">Tuition &amp; Fees Summary</div>
+          <div class="finance-status">Fees fully paid</div>
+        </div>
+        <div class="finance-amount">$1,540.00</div>
+      </div>
+
+      <div class="statement-note">
+        <span>Document Status: Verified Electronic Record</span>
+        <span>Cavendish University &mdash; Student Portal</span>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    &copy; Cavendish University. All rights reserved. | Academic Information Portal
+  </footer>
+
+  <script>
+    const VALID_ID = "116926";
+    const VALID_PASSWORD = "Tanaka";
+
+    const loginForm = document.getElementById("loginForm");
+    const loginView = document.getElementById("loginView");
+    const dashboardView = document.getElementById("dashboardView");
+    const errorBox = document.getElementById("errorBox");
+    const logoutBtn = document.getElementById("logoutBtn");
+    const studentIdInput = document.getElementById("studentId");
+    const passwordInput = document.getElementById("password");
+
+    loginForm.addEventListener("submit", function (event) {
+      event.preventDefault();
+      const enteredId = studentIdInput.value.trim();
+      const enteredPassword = passwordInput.value;
+
+      if (enteredId === VALID_ID && enteredPassword === VALID_PASSWORD) {
+        errorBox.style.display = "none";
+        loginView.classList.add("hidden");
+        dashboardView.classList.remove("hidden");
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        errorBox.style.display = "block";
+      }
+    });
+
+    logoutBtn.addEventListener("click", function () {
+      dashboardView.classList.add("hidden");
+      loginView.classList.remove("hidden");
+      studentIdInput.value = "";
+      passwordInput.value = "";
+      errorBox.style.display = "none";
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    });
+  </script>
+</body>
+</html>
